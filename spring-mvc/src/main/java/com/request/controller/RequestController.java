@@ -34,7 +34,7 @@ public class RequestController {
 			return new ResponsePayload("Request data retrieved successfully for customer id = "+customerId,
 					reqServiceImpl.getRequestDataByCustomerId(customerId));
 		} catch (ServiceException ex) {
-			MessageLogger.error(logger, "Error while fetching request details for customer id = "+customerId, ex);
+			MessageLogger.error(logger, "Error while fetching customer details for customer id = "+customerId, ex);
 			return new ResponsePayload(PayloadStatusEnum.FAIL.getValue(), ex.getLocalizedMessage(),
 					ex.getLocalizedMessage());
 		}
@@ -46,7 +46,7 @@ public class RequestController {
 		try {
 			return new ResponsePayload("Request data saved successfully", reqServiceImpl.saveRequest(request));
 		} catch (ServiceException ex) {
-			MessageLogger.error(logger, "Error while saving request details", ex);
+			MessageLogger.error(logger, "Error while saving customer request details", ex);
 			return new ResponsePayload(PayloadStatusEnum.FAIL.getValue(), ex.getLocalizedMessage(),
 					ex.getLocalizedMessage());
 		}
@@ -59,7 +59,7 @@ public class RequestController {
 			return new ResponsePayload("Requests retrieved successfully ",
 					reqServiceImpl.getAllCustomerRequests());
 		} catch (ServiceException ex) {
-			MessageLogger.error(logger, "Error while fetching requests ", ex);
+			MessageLogger.error(logger, "Error while fetching all customer requests ", ex);
 			return new ResponsePayload(PayloadStatusEnum.FAIL.getValue(), ex.getLocalizedMessage(),
 					ex.getLocalizedMessage());
 		}
